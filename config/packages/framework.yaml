@@ -1,18 +1,11 @@
-# see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
     secret: '%env(APP_SECRET)%'
-    #csrf_protection: true
-
-    error_controller: 'App\Controller\ErrorController::showErrorPage'
-
-    # Note that the session will be started ONLY if you read or write from it.
     session: true
-
-    #esi: true
-    #fragments: true
+    http_method_override: false
+    handle_all_throwables: true
+    property_info: { with_constructor_extractor: true }
 
 when@test:
     framework:
         test: true
-        session:
-            storage_factory_id: session.storage.factory.mock_file
+        session: { storage_factory_id: session.storage.factory.mock_file }

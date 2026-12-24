@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+{% import 'macros.html.twig' as ui %}
+
+{% block body %}
+    <h1 class="big">What colour are you looking for?</h1>
+    <nav class="paints" aria-label="Colour">
+        {% for hue in hues %}
+            {% set on = chosen.color|default == hue %}
+            <a class="{{ hue }}" href="{{ path('home', chosen|merge({color: on ? null : hue})) }}"{{ on ? ' aria-current="true"' }}>
+                <i></i>{{ hue|capitalize }}
+            </a>
+        {% endfor %}
+    </nav>
+
+    <div class="filters">
+        <nav aria-label="Category">
+            <a href="{{ path('home', chosen|merge({category: null})) }}"{{ chosen.category is not defined ? ' aria-current="true"' }}>Everything</a>
+            {% for category in categories %}
+                <a href="{{ path('home', chosen|merge({category: category.id})) }}"{{ chosen.category|default == category.id ? ' aria-current="true"' }}>{{ category.name }}</a>
+            {% endfor %}
+        </nav>
+        <form role="search">
+            {% for name, value in chosen|filter((value, name) => name != 'search') %}
+                <input type="hidden" name="{{ name }}" value="{{ value }}">
+            {% endfor %}
+            <input type="search" name="search" value="{{ chosen.search|default }}" aria-label="Search" placeholder="Vase, poster, a shop">
+            <button class="button">Search</button>
+        </form>
+    </div>
+
+    {% if products %}
+        {{ ui.gallery(products) }}
+    {% else %}
+        <p class="empty">
+            <strong>{{ chosen ? 'Nothing matches' : 'Nothing here yet' }}</strong>
+            {% if chosen %}<a href="{{ path('home') }}">Show everything</a>{% else %}<a href="{{ path('my_shop') }}">Open the first shop</a>{% endif %}
+        </p>
+    {% endif %}
+{% endblock %}

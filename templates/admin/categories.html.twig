@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% import 'macros.html.twig' as ui %}
+
+{% block title %}Categories{% endblock %}
+
+{% block body %}
+    <div class="narrow">
+        <h1>Categories</h1>
+        {{ form_start(form, {attr: {class: 'inline'}}) }}
+            {{ form_row(form.name, {label: category.id ? 'New name' : 'New category'}) }}
+            <button class="button main">{{ category.id ? 'Rename' : 'Add' }}</button>
+        {{ form_end(form) }}
+        <ul class="rows">
+            {% for row in rows %}
+                <li>
+                    <span><strong>{{ row.name }}</strong> <span class="soft">{{ row.products }} {{ row.products == 1 ? 'product' : 'products' }}</span></span>
+                    <span class="actions">
+                        <a class="button" href="{{ path('category_edit', {id: row.id}) }}" aria-label="Rename {{ row.name }}">Rename</a>
+                        {% if not row.products %}{{ ui.delete(path('category_delete', {id: row.id}), 'Delete “' ~ row.name ~ '”?', 'Delete') }}{% endif %}
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

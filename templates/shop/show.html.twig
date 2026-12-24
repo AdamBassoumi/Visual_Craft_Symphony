@@ -1,55 +1,24 @@
 {% extends 'base.html.twig' %}
+{% import 'macros.html.twig' as ui %}
 
-{% block title %}{{ shop.nom }} - Shop Details{% endblock %}
-
-{% block stylesheets %}
-    {{ parent() }}  <!-- Include styles from base.html.twig -->
-    <link rel="stylesheet" href="{{ asset('assets/styles/myshop.css') }}">  <!-- Keep the same homepage specific CSS -->
-{% endblock %}
+{% block title %}{{ shop.name }}{% endblock %}
 
 {% block body %}
-    <div class="myshop-container">
-        <h1>{{ shop.nom }}</h1>
-        <p>{{ shop.description }}</p>
-        
-        <h2>Product List</h2>
-
-        <!-- Check if the shop has products -->
-        {% if products|length > 0 %}
-            <ul>
-                {% for produit in products %}
-                    <li>
-                        <strong>{{ produit.name }}</strong><br>
-                        {{ produit.description }}<br>
-                        Price: {{ produit.prix }}<br>
-
-                        {# Check if the product has an image, otherwise use the placeholder image #}
-                        <img src="{% if produit.fichier %}{{ asset('assets/Product_Images/' ~ produit.fichier) }}{% else %}https://via.placeholder.com/300x200{% endif %}" alt="{{ produit.name }}">
-
-                        <!-- Buy Button -->
-                        <a href="#" class="btn btn-success mt-3">
-                            <i class="fas fa-shopping-cart"></i> Buy Now
-                        </a>
-                    </li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p>No products yet. Add a product!</p>
+    <div class="heading">
+        <div>
+            <h1 class="big">{{ shop.name }}</h1>
+            <p class="text">{{ shop.description }}</p>
+        </div>
+        {% if is_granted('CHANGE', shop) %}
+            <div class="actions">
+                {% if shop.owner == app.user %}<a class="button main" href="{{ path('product_new') }}">Add a product</a>{% endif %}
+                <a class="button" href="{{ path('shop_edit', {id: shop.id}) }}">Edit the shop</a>
+            </div>
         {% endif %}
-
-        <!-- Check if the current user is an admin or the owner of the shop -->
-        {% if is_granted('ROLE_ADMIN') %}
-            <!-- Delete Shop Button, only visible to admin or the shop owner -->
-            <form method="post" action="{{ path('app_shop_delete', {'shopId': shop.id}) }}" onsubmit="return confirm('Are you sure you want to delete this shop?');">
-                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ shop.id) }}">
-                <button class="btn btn-danger mt-3">
-                    <i class="fas fa-trash-alt"></i> Delete Shop
-                </button>
-            </form>
-        {% endif %}
-
-        <button onclick="history.back()" class="btn btn-secondary mb-3">
-            <i class="fas fa-arrow-left"></i> Back
-        </button>
     </div>
+    {% if shop.products|length %}
+        {{ ui.gallery(shop.products) }}
+    {% else %}
+        <p class="empty"><strong>No products yet</strong>{% if shop.owner == app.user %}<a href="{{ path('product_new') }}">Add the first one</a>{% endif %}</p>
+    {% endif %}
 {% endblock %}

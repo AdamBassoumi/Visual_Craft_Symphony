@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.id ? 'Edit ' ~ product.name : 'Add a product' }}{% endblock %}
+
+{% block body %}
+    <div class="narrow">
+        <h1>{{ product.id ? 'Edit the product' : 'Add a product' }}</h1>
+        {{ form_start(form) }}
+            {% if product.id %}<img class="current" src="{{ asset('pictures/' ~ product.picture.file) }}" alt="Current picture">{% endif %}
+            {{ form_rest(form) }}
+            <p class="actions">
+                <button class="button main">Save</button>
+                <a class="button" href="{{ product.id ? path('product', {id: product.id}) : path('my_shop') }}">Cancel</a>
+            </p>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

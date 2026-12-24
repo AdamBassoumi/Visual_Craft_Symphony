@@ -3,42 +3,17 @@
 namespace App\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity]
-#[ORM\Table(name: "category")]
+#[UniqueEntity('name', message: 'This category exists already.')]
 class Category
 {
-    #[ORM\Id]
-    #[ORM\GeneratedValue(strategy: "IDENTITY")]
-    #[ORM\Column(type: "integer")]
-    private ?int $id = null;
+    #[ORM\Id, ORM\GeneratedValue, ORM\Column]
+    public ?int $id = null;
 
-    #[ORM\Column(type: "string")]
-    private string $name;
-
-    // Getter for $id
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
-
-    // Setter for $id
-    public function setId(int $id): self
-    {
-        $this->id = $id;
-        return $this;
-    }
-
-    // Getter for $name
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    // Setter for $name
-    public function setName(string $name): self
-    {
-        $this->name = $name;
-        return $this;
-    }
+    #[ORM\Column(length: 60, unique: true)]
+    #[Assert\NotBlank(message: 'Enter a name.'), Assert\Length(max: 60)]
+    public string $name = '';
 }

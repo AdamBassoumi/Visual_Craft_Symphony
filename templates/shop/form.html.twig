@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+{% import 'macros.html.twig' as ui %}
+
+{% block title %}{{ shop.id ? 'Edit the shop' : 'Open a shop' }}{% endblock %}
+
+{% block body %}
+    <div class="narrow">
+        <h1>{{ block('title') }}</h1>
+        {{ form_start(form) }}
+            {{ form_rest(form) }}
+            <p class="actions">
+                <button class="button main">Save</button>
+                <a class="button" href="{{ shop.id ? path('shop', {id: shop.id}) : path('home') }}">Cancel</a>
+            </p>
+        {{ form_end(form) }}
+        {% if shop.id %}
+            <div class="end">
+                <p>Closing the shop deletes its products and their reviews.</p>
+                {{ ui.delete(path('shop_delete', {id: shop.id}), 'Close “' ~ shop.name ~ '” and delete its products? This cannot be undone.', 'Close the shop') }}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

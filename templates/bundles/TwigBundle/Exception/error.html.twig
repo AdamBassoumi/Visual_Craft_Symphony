@@ -1,0 +1,14 @@
+{% set title = {403: 'This is not yours to change', 404: 'This page does not exist'}[status_code] ?? 'Something went wrong' %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} - VisualCraft</title>
+    <link rel="stylesheet" href="{{ asset('style.css') }}">
+</head>
+<body>
+    <header class="top"><a class="logo" href="{{ path('home') }}"><img src="{{ asset('logo.svg') }}" alt="" width="36" height="36">VisualCraft</a></header>
+    <main><p class="empty"><strong>{{ title }}</strong><a href="{{ path('home') }}">Go to the home page</a></p></main>
+</body>
+</html>

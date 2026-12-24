@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+{% import 'macros.html.twig' as ui %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block body %}
+    {% set picture = product.picture %}
+    <article class="product">
+        <div class="stage" style="--stage: {{ picture.colors[0]|default('#eeeeee') }}">
+            <img src="{{ asset('pictures/' ~ picture.file) }}" alt="{{ product.name }}" width="{{ picture.width }}" height="{{ picture.height }}">
+        </div>
+        <div class="about">
+            <h1>{{ product.name }}</h1>
+            <p>by <a href="{{ path('shop', {id: product.shop.id}) }}">{{ product.shop.name }}</a> in <a href="{{ path('home', {category: product.category.id}) }}">{{ product.category.name }}</a></p>
+            {% if product.rating %}
+                <p class="rating">{{ ui.stars(product.rating) }} {{ product.rating|number_format(1) }} from {{ product.reviews|length }} {{ product.reviews|length == 1 ? 'review' : 'reviews' }}</p>
+            {% endif %}
+            <p class="amount">{{ ui.price(product.priceInCents) }}</p>
+            <p class="text">{{ product.description }}</p>
+            <a class="button main" href="{{ path('product_download', {id: product.id}) }}">Download</a>
+            <p class="soft">There is no payment yet, so every download is free.</p>
+
+            <h2>Its colours</h2>
+            <ul class="colors">
+                {% for color in picture.colors %}<li><i style="background: {{ color }}"></i>{{ color }}</li>{% endfor %}
+            </ul>
+
+            {% if is_granted('CHANGE', product) %}
+                <div class="actions">
+                    <a class="button" href="{{ path('product_edit', {id: product.id}) }}">Edit</a>
+                    {{ ui.delete(path('product_delete', {id: product.id}), 'Delete “' ~ product.name ~ '” and its reviews?', 'Delete') }}
+                </div>
+            {% endif %}
+        </div>
+    </article>
+
+    <section class="reviews">
+        <h2>Reviews</h2>
+        {% for review in product.reviews %}
+            <article>
+                <p><strong>{{ review.author.name }}</strong> {{ ui.stars(review.rating) }} <time class="soft" datetime="{{ review.writtenAt|date('Y-m-d') }}">{{ review.writtenAt|date('j F Y') }}</time></p>
+                <p class="text">{{ review.text }}</p>
+                {% if app.user and (review.author == app.user or app.user.isAdmin) %}
+                    {{ ui.delete(path('review_delete', {id: review.id}), 'Delete this review?', 'Delete') }}
+                {% endif %}
+            </article>
+        {% else %}
+            <p class="soft">Nobody has reviewed it yet.</p>
+        {% endfor %}
+
+        {% if form %}
+            <h3>{{ product.reviewBy(app.user) ? 'Change your review' : 'Write a review' }}</h3>
+            {{ form_start(form) }}
+                {{ form_row(form.rating, {attr: {class: 'choices'}}) }}
+                {{ form_row(form.text) }}
+                <button class="button main">Publish</button>
+            {{ form_end(form) }}
+        {% elseif not app.user %}
+            <p><a href="{{ path('login', {product: product.id}) }}">Log in</a> to write a review.</p>
+        {% endif %}
+    </section>
+{% endblock %}

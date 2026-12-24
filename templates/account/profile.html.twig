@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Your account{% endblock %}
+
+{% block body %}
+    <div class="narrow">
+        <h1>Your account</h1>
+        {{ form_start(form) }}
+            {{ form_rest(form) }}
+            <button class="button main">Save</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

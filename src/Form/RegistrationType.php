@@ -2,45 +2,35 @@
 
 namespace App\Form;
 
-use App\Entity\Utilisateur;
+use App\Entity\User;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\Extension\Core\Type\PasswordType;
-use Symfony\Component\Form\Extension\Core\Type\EmailType;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
-use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 
 class RegistrationType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('nom', TextType::class, [
-                'label' => 'First Name',
-                'attr' => ['placeholder' => 'Enter your first name'],
-            ])
-            ->add('prenom', TextType::class, [
-                'label' => 'Last Name',
-                'attr' => ['placeholder' => 'Enter your last name'],
-            ])
-            ->add('email', EmailType::class, [
-                'label' => 'Email Address',
-                'attr' => ['placeholder' => 'Enter your email address'],
-            ])
-            ->add('mdp', PasswordType::class, [
-                'label' => 'Password',
-                'attr' => ['placeholder' => 'Enter your password'],
+            ->add('name', TextType::class, ['empty_data' => '', 'attr' => ['autocomplete' => 'name']])
+            ->add('email', EmailType::class, ['empty_data' => '', 'attr' => ['autocomplete' => 'email']])
+            ->add('password', PasswordType::class, [
+                'help' => 'At least 8 characters.',
+                'mapped' => false,
+                'attr' => ['autocomplete' => 'new-password'],
+                'constraints' => [
+                    new Assert\NotBlank(message: 'Choose a password.'),
+                    new Assert\Length(min: 8, max: 200, minMessage: 'Use at least 8 characters.'),
+                ],
             ]);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults([
-            'data_class' => Utilisateur::class,
-        ]);
+        $resolver->setDefaults(['data_class' => User::class]);
     }
 }
-
-

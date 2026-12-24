@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% import 'macros.html.twig' as ui %}
+
+{% block title %}People{% endblock %}
+
+{% block body %}
+    <div class="narrow">
+        <h1>People</h1>
+        <ul class="rows">
+            {% for person in people %}
+                <li>
+                    <span>
+                        <strong>{{ person.name }}</strong> <span class="soft">{{ person.email }}</span>
+                        {% if person.shop %}<br><a href="{{ path('shop', {id: person.shop.id}) }}">{{ person.shop.name }}</a>{% endif %}
+                    </span>
+                    {% if person.isAdmin %}
+                        <span class="soft">Administrator</span>
+                    {% else %}
+                        {{ ui.delete(path('person_delete', {id: person.id}), 'Delete the account of ' ~ person.name ~ ', with its shop and reviews? This cannot be undone.', 'Delete') }}
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

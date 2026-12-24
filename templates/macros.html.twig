@@ -1,0 +1,33 @@
+{% macro price(cents) %}{{ cents ? '$' ~ (cents / 100)|number_format(2) : 'Free' }}{% endmacro %}
+
+{% macro stars(rating) %}
+    <span class="stars" style="--rating: {{ rating }}" role="img" aria-label="{{ rating|round(1) }} out of 5 stars"></span>
+{% endmacro %}
+
+{% macro delete(url, question, label) %}
+    <form method="post" action="{{ url }}" onsubmit="return confirm(this.dataset.question)" data-question="{{ question }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete') }}">
+        <button class="button danger">{{ label }}</button>
+    </form>
+{% endmacro %}
+
+{# The colours found in a picture, as dabs of paint. #}
+{% macro dabs(colors) %}
+    <span class="dabs" aria-hidden="true">{% for color in colors %}<i style="background: {{ color }}"></i>{% endfor %}</span>
+{% endmacro %}
+
+{% macro gallery(products) %}
+    <ul class="gallery">
+        {% for product in products %}
+            <li>
+                <a href="{{ path('product', {id: product.id}) }}">
+                    <img src="{{ asset('pictures/' ~ product.picture.file) }}" alt="" width="{{ product.picture.width }}" height="{{ product.picture.height }}"{{ loop.index > 6 ? ' loading="lazy"' }}>
+                    <strong>{{ product.name }}</strong>
+                    <span class="price">{{ _self.price(product.priceInCents) }}</span>
+                    <span class="by">{{ product.shop.name }}</span>
+                    {{ _self.dabs(product.picture.colors) }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endmacro %}

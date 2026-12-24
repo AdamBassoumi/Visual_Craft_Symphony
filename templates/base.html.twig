@@ -1,29 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}VisualCraft{% endblock %}</title>
-
-    <!-- Favicon -->
-    <link rel="icon" href="{{ asset('assets/Images/favicon.ico') }}" type="image/x-icon">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('assets/styles/base.css') }}">
-
-    {% block stylesheets %}
-    {% endblock %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %}{{ block('title') ? ' - ' }}VisualCraft</title>
+    <meta name="description" content="3D models, templates and illustrations by independent makers. Search them by colour.">
+    <link rel="icon" href="{{ asset('logo.svg') }}">
+    <link rel="stylesheet" href="{{ asset('style.css') }}">
 </head>
 <body>
-    {% include 'components/navbar.html.twig' %}
-
-    <div class="container">
-        {% block body %}{% endblock %}
-    </div>
-
-    <footer class="footer">
-        <p>&copy; 2024 VisualCraft Shop. All rights reserved.</p>
-    </footer>
+    <header class="top">
+        <a class="logo" href="{{ path('home') }}"><img src="{{ asset('logo.svg') }}" alt="" width="36" height="36">VisualCraft</a>
+        <nav aria-label="Main">
+            {% if app.user %}
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('categories') }}">Categories</a>
+                    <a href="{{ path('people') }}">People</a>
+                {% endif %}
+                <a href="{{ path('my_shop') }}">{{ app.user.shop ? 'My shop' : 'Open a shop' }}</a>
+                <a href="{{ path('account') }}">Account</a>
+                <form method="post" action="{{ path('logout') }}">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                    <button>Log out</button>
+                </form>
+            {% else %}
+                <a href="{{ path('login') }}">Log in</a>
+                <a href="{{ path('register') }}">Create an account</a>
+            {% endif %}
+        </nav>
+    </header>
+    {% for kind, messages in app.flashes %}
+        {% for message in messages %}
+            <p class="message {{ kind }}" role="status">{{ message }}</p>
+        {% endfor %}
+    {% endfor %}
+    <main>{% block body %}{% endblock %}</main>
 </body>
 </html>
