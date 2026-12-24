@@ -3,6 +3,8 @@
 
 {% block title %}{{ shop.id ? 'Edit the shop' : 'Open a shop' }}{% endblock %}
 
+{% block css %}<link rel="stylesheet" href="{{ asset('css/shop-form.css') }}">{% endblock %}
+
 {% block body %}
     <div class="narrow">
         <h1>{{ block('title') }}</h1>

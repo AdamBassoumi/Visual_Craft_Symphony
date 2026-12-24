@@ -1,0 +1,26 @@
+/* Administration: categories and people */
+
+.inline {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.inline > div:first-child {
+  flex: 1;
+}
+
+.rows {
+  margin-top: 1.75rem;
+}
+
+.rows li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}

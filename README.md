@@ -59,6 +59,7 @@ src/
   Security/     who may change a shop or product
   Command/      app:demo and app:make-admin
 templates/      the pages
+public/css/     base.css for every page, then one file per page
 demo/           pictures for the demo
 ```
 

@@ -1,0 +1,314 @@
+/* Every page: text, header, forms, buttons and messages */
+
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('../fonts/schibsted-grotesk.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #17171f;
+  --soft: #5d5d6b;
+  --line: #dedee6;
+  --control: #85858f;
+  --blue: #2540d8;
+  --red: #b3231b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1.0625rem/1.55 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+h1.big {
+  max-width: 18ch;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: #ffc62e;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+.text {
+  max-width: 60ch;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 0.8rem 2rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-size: 1.3rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  margin-left: auto;
+}
+
+.top nav a,
+.top nav button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.top nav a:hover,
+.top nav button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+main {
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 2rem 2rem 5rem;
+}
+
+.narrow {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+}
+
+.narrow h1 {
+  margin-bottom: 1.5rem;
+}
+
+main form:not(.filters form, .inline) {
+  display: grid;
+  gap: 1.1rem;
+}
+
+main form > .button {
+  justify-self: start;
+}
+
+label,
+legend {
+  display: block;
+  padding: 0;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--control);
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+label + input,
+label + textarea,
+label + select {
+  margin-top: 0.3rem;
+}
+
+[aria-invalid] {
+  border-color: var(--red);
+}
+
+form ul,
+.error {
+  color: var(--red);
+  font-weight: 550;
+}
+
+.help-text {
+  color: var(--soft);
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.15rem;
+  border: 1.5px solid var(--control);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--ink);
+  background: #f3f3f7;
+}
+
+.button.main {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
+.button.main:hover {
+  border-color: #182da3;
+  background: #182da3;
+}
+
+.button.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.button.danger:hover {
+  background: #fdf0ef;
+}
+
+.message {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0.75rem 1.1rem;
+  border-radius: 6px;
+  background: #e3f5ec;
+  color: #10432d;
+  font-weight: 550;
+}
+
+.message.refused {
+  background: #fde8e6;
+  color: #7d1711;
+}
+
+.empty {
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.empty strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 1.5rem;
+}
+
+@media (max-width: 40rem) {
+  .top,
+  main {
+    padding-inline: 1.25rem;
+  }
+
+  .top nav {
+    margin-left: 0;
+  }
+
+  main {
+    padding-top: 1.25rem;
+  }
+
+  .message {
+    margin-inline: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

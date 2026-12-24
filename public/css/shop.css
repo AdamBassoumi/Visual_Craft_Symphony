@@ -1,0 +1,14 @@
+/* A shop */
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 2.25rem;
+}
+
+.heading .text {
+  margin-top: 0.75rem;
+}
