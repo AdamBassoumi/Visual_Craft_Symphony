@@ -6,7 +6,8 @@
     <title>{% block title %}{% endblock %}{{ block('title') ? ' - ' }}VisualCraft</title>
     <meta name="description" content="3D models, templates and illustrations by independent makers. Search them by colour.">
     <link rel="icon" href="{{ asset('logo.svg') }}">
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/base.css') }}">
+    {% block css %}{% endblock %}
 </head>
 <body>
     <header class="top">

@@ -3,6 +3,8 @@
 
 {% block title %}{{ product.name }}{% endblock %}
 
+{% block css %}<link rel="stylesheet" href="{{ asset('css/product.css') }}">{% endblock %}
+
 {% block body %}
     {% set picture = product.picture %}
     <article class="product">

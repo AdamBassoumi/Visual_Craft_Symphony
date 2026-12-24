@@ -1,0 +1,149 @@
+/* One product, its colours and its reviews */
+
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 3rem;
+}
+
+.stage {
+  display: grid;
+  min-height: 34rem;
+  padding: 2rem;
+  border-radius: 10px;
+  background: var(--stage);
+  place-items: center;
+}
+
+.stage img {
+  width: auto;
+  height: auto;
+  max-height: 40rem;
+  border-radius: 4px;
+}
+
+.about {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.about h2 {
+  margin-top: 1.25rem;
+}
+
+.about .button.main {
+  justify-self: start;
+  margin-top: 0.5rem;
+}
+
+.amount {
+  font-size: 1.6rem;
+  font-weight: 650;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stars {
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.600l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L1.500 7.800l5.900-.8z'/%3E%3C/svg%3E");
+  display: inline-block;
+  width: 6.25rem;
+  height: 1.25rem;
+  background: linear-gradient(90deg, #d98200 calc(var(--rating) * 20%), #d3d3dc 0);
+  vertical-align: -0.2em;
+  -webkit-mask: var(--star) 0 0 / 1.25rem;
+  mask: var(--star) 0 0 / 1.25rem;
+}
+
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.colors li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.colors i {
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid rgb(23 23 31 / 14%);
+  border-radius: 58% 42% 47% 53% / 46% 57% 43% 54%;
+}
+
+.reviews {
+  max-width: 44rem;
+  margin-top: 3.5rem;
+}
+
+.reviews > article {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.reviews > p {
+  margin-top: 1.25rem;
+}
+
+.reviews h2 + p {
+  margin: 0.75rem 0;
+}
+
+.reviews h3 {
+  margin: 2rem 0 1rem;
+}
+
+.about .actions {
+  margin-top: 1rem;
+}
+
+.choices {
+  margin-top: 0.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.choices input {
+  display: inline-block;
+  width: 1.15rem;
+  min-height: 1.15rem;
+  margin: 0 0.4rem 0 0;
+  accent-color: var(--blue);
+}
+
+.choices label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin-right: 0.9rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+@media (max-width: 60rem) {
+  .product {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .stage {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .stage {
+    padding: 1.1rem;
+  }
+}

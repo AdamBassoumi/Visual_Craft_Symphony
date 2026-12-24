@@ -1,6 +1,11 @@
 {% extends 'base.html.twig' %}
 {% import 'macros.html.twig' as ui %}
 
+{% block css %}
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/gallery.css') }}">
+{% endblock %}
+
 {% block body %}
     <h1 class="big">What colour are you looking for?</h1>
     <nav class="paints" aria-label="Colour">

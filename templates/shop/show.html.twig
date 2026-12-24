@@ -3,6 +3,11 @@
 
 {% block title %}{{ shop.name }}{% endblock %}
 
+{% block css %}
+    <link rel="stylesheet" href="{{ asset('css/shop.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/gallery.css') }}">
+{% endblock %}
+
 {% block body %}
     <div class="heading">
         <div>

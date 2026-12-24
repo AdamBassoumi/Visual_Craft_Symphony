@@ -1,0 +1,106 @@
+/* Home page: the palette and the filters */
+
+.paints {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 2rem 0 2.5rem;
+}
+
+.paints a {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.paints i {
+  aspect-ratio: 1.25;
+  background: var(--paint);
+  transition: border-radius 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.paints a:nth-child(4n + 1) i { border-radius: 58% 42% 47% 53% / 46% 57% 43% 54%; }
+.paints a:nth-child(4n + 2) i { border-radius: 44% 56% 60% 40% / 57% 44% 56% 43%; }
+.paints a:nth-child(4n + 3) i { border-radius: 52% 48% 38% 62% / 42% 60% 40% 58%; }
+.paints a:nth-child(4n) i { border-radius: 40% 60% 54% 46% / 60% 45% 55% 40%; }
+
+.paints a:hover i,
+.paints [aria-current] i {
+  border-radius: 14%;
+}
+
+.paints [aria-current] i {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.paints [aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.red { --paint: #e8372c; }
+.orange { --paint: #f58a1f; }
+.yellow { --paint: #ffc62e; }
+.green { --paint: #2a9d6e; }
+.blue { --paint: #2f6fdb; }
+.purple { --paint: #6b4be0; }
+.pink { --paint: #ef5f9e; }
+.dark { --paint: #1d1d2b; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.filters nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+}
+
+.filters nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--soft);
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.filters nav a:hover,
+.filters nav [aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.filters form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filters input {
+  width: 16rem;
+  min-width: 0;
+}
+
+@media (max-width: 40rem) {
+  .paints {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-block: 1.5rem 1.75rem;
+  }
+
+  .filters form,
+  .filters input {
+    width: 100%;
+  }
+}
